@@ -1,0 +1,60 @@
+Pasos para correr el sistema (Abarrotes/Supermercado)
+
+Requisitos
+- XAMPP (Apache y MySQL) instalado y en ejecución
+- PHP 8.x, MySQL 8.x
+- Navegador web (Chrome/Edge)
+
+Ubicación del proyecto
+- Copiar el proyecto en: c:\xampp\htdocs\mi_sistema
+
+Base de datos
+- Iniciar MySQL desde XAMPP
+- Abrir phpMyAdmin (http://localhost/phpmyadmin)
+- Importar el archivo bk_sistema_ventas.sql (crea la BD tienda_sistema2)
+- Categorías para abarrotes: gestionar en /mi_sistema/modules/categorias
+  Ejemplos: Granos y Cereales, Aceites, Azúcar y Endulzantes, Lácteos,
+  Bebidas, Aseo y Limpieza, Conservas, Pastas, Panadería, Snacks
+- Unidades de medida recomendadas: UND(1), PAQ(2), KG(3), LT(5)
+
+Configuración de conexión
+- Editar c:\xampp\htdocs\mi_sistema\config\database.php
+- Verificar:
+  - DB_HOST = localhost:3306
+  - DB_USER = root
+  - DB_PASS = (tu contraseña de MySQL)
+  - DB_NAME = tienda_sistema2
+- Identidad de la empresa ($config):
+  - nombre_tienda = "Distribuidora de Abarrotes"
+  - moneda = "S/"
+
+Usuario de acceso (recomendado para abarrotes)
+- Usuario: admin_abarrotes
+- Contraseña: Super@2025!
+- Si no existe el usuario:
+  1) Abrir http://localhost/mi_sistema/generar_hash.php y generar el hash para la contraseña
+  2) En phpMyAdmin ejecutar:
+     INSERT INTO usuarios (nombre_completo, username, password, id_rol, activo)
+     VALUES ('Administrador Abarrotes', 'admin_abarrotes', '<PEGA_AQUI_HASH>', 1, 1);
+  3) Verificar que el rol 1 tenga permisos en la tabla rol_permiso
+
+Arranque del sistema
+- Iniciar Apache en XAMPP
+- Abrir: http://localhost/mi_sistema
+
+Módulos clave para abarrotes
+- Productos: crear usando unidades KG, LT, UND y PAQ
+- Alertas de stock: /mi_sistema/modules/productos/alertas/index.php
+- Compras: /mi_sistema/modules/compras
+- Proveedores: registrar mayoristas (lácteos, granos, bebidas, limpieza)
+- Categorías: adaptar rubros a abarrotes desde el módulo de categorías
+
+Buenas prácticas
+- Definir stock_minimo según rotación semanal/mensual por producto
+- Registrar precio_compra y precio_venta para control de margen
+- Mantener proveedores activos con datos completos
+
+Notas
+- Moneda y nombre de tienda se ajustan en config\database.php ($config)
+- Si MySQL usa otro puerto, actualizar DB_HOST a localhost:<puerto>
+- Eliminar generar_hash.php después de crear el usuario
